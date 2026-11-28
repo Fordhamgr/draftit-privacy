@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DraftIt - Privacy Policy & Terms</title>
+    <title>DraftIt - Privacy Policy &amp; Terms</title>
     <style>
         body {
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -26,42 +26,49 @@
 <body>
     <h1>PRIVACY POLICY</h1>
     <div class="meta">
-        <strong>Effective Date:</strong> 26-06-2026<br>
+        <strong>Effective Date:</strong> 28-11-2026<br>
         <strong>Developer:</strong> Dhanush e devadiga
     </div>
 
     <h2>1. Information Collection and Storage</h2>
-    <p>DraftIt does not require you to create an account, log in, or provide any personal details to use the application.</p>
-    <p>DraftIt is a local-first application. We do not collect, transmit, or store your personal information, location, or creative content on our servers.</p>
+    <p>DraftIt does not require you to create an account, log in, or provide any personal details such as your name, email address, or phone number to use the application.</p>
+    <p>DraftIt is a local-first application. Your creative content stays on your device, and anonymous crash or diagnostic telemetry is <strong>disabled by default</strong> unless you explicitly approve it.</p>
     <ul>
-        <li><strong>Your Content:</strong> All canvas projects, images, PDFs, text, and settings are stored locally on your device's internal storage.</li>
-        <li><strong>Media Access:</strong> The App uses Android's native Photo Picker and Document Picker APIs to import images and PDFs. We do not have broad access to your device's file system.</li>
+        <li><strong>Your Content:</strong> All canvas boards, drawings, notes, voice memos, imported documents (PDF, Word, PowerPoint, Excel, Text, Markdown, CSV), and app settings are stored locally on your device. Your documents, filenames, file paths, and audio recordings are <strong>never</strong> uploaded to our servers.</li>
+        <li><strong>Media &amp; Document Access:</strong> The App uses Android's Photo Picker, Document Picker, and—only if you explicitly grant it—Storage Access to index and open local documents in your Library.</li>
     </ul>
 
     <h2>2. App Permissions</h2>
-    <p>To function correctly, DraftIt requires the following permissions:</p>
+    <p>To provide core features, DraftIt may request the following permissions:</p>
     <ul>
-        <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Requested solely to record voice memos within your canvas. These audio files are saved locally to your device cache and are <strong>never</strong> transmitted, uploaded, or shared by the App.</li>
-        <li><strong>Internet:</strong> Used to download dynamic fonts from Google Fonts and the on-device machine learning model for Google ML Kit.</li>
+        <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Requested solely to record voice memos within your canvas. These audio files are saved locally on your device and are <strong>never</strong> transmitted, uploaded, or shared.</li>
+        <li><strong>Storage / All Files Access (<code>MANAGE_EXTERNAL_STORAGE</code> / <code>READ_EXTERNAL_STORAGE</code>):</strong> Optional permission requested only if you choose to scan and index local PDF, Word, PowerPoint, Excel, and text files into the Library. All indexing happens locally on your device.</li>
+        <li><strong>Internet (<code>INTERNET</code>):</strong> Used to download dynamic fonts (Google Fonts), on-device machine learning models (Google ML Kit), and—<strong>only when you opt in</strong>—to send anonymous crash reports and app diagnostics via Firebase.</li>
     </ul>
 
-    <h2>3. Third-Party Services and Telemetry</h2>
-    <p>DraftIt integrates specific third-party services that process data entirely on your device or provide essential app assets:</p>
+    <h2>3. Third-Party Services, Crash Reporting, and Analytics (Opt-In)</h2>
+    <p>DraftIt uses the following third-party SDKs:</p>
     <ul>
-        <li><strong>Google ML Kit (Subject Segmentation):</strong> Used for on-device AI background removal. Image processing occurs entirely on your device; your images are <strong>never</strong> sent to Google. However, to function and improve the service, the ML Kit SDK automatically collects basic diagnostic data (device information and anonymous device identifiers for performance analytics).</li>
-        <li><strong>Google Fonts:</strong> Used for dynamic font loading.</li>
-        <li><strong>Coil:</strong> Used for local image caching.</li>
+        <li><strong>Firebase Crashlytics (Opt-In Only):</strong> Disabled by default on install. Only if you tap <strong>Approve</strong> on the first-launch diagnostics prompt or enable <strong>Send anonymous bug reports</strong> in <strong>Settings &rarr; Privacy &amp; Diagnostics</strong>, Crashlytics collects crash stack traces, non-fatal app error logs, app version, device model, OS version, and an anonymous Crashlytics installation identifier to help identify and fix bugs. User documents, filenames, file paths, and canvas contents are sanitized/excluded and never collected.</li>
+        <li><strong>Firebase Analytics (Opt-In Only):</strong> Disabled by default on install and governed by the same user consent toggle above. When enabled, it collects anonymous screen-view and feature-interaction diagnostics (such as app navigation and error categories) to improve app stability and performance. Advertising ID (<code>AD_ID</code>) collection and ad personalization signals are permanently disabled.</li>
+        <li><strong>Google ML Kit (Subject Segmentation &amp; On-Device OCR):</strong> Used for on-device image background removal and text recognition. Image and document processing occurs on your device; your images and text are <strong>never</strong> sent to Google. The ML Kit SDK may collect basic diagnostic metrics for model performance.</li>
+        <li><strong>Google Fonts &amp; Coil:</strong> Used for dynamic font loading and local image caching.</li>
     </ul>
-    <p>Diagnostic data collection by Google services is governed by the <a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a>.</p>
+    <p>Google and Firebase data handling is governed by the <a href="https://policies.google.com/privacy" target="_blank">Google Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy" target="_blank">Firebase Privacy &amp; Security documentation</a>.</p>
 
     <h2>4. Cloud Backups</h2>
-    <p>If you have Android Auto Backup enabled in your system settings, the Android OS may securely back up your local app data to your personal Google Drive. This process is managed entirely by Google and the Android operating system, not by DraftIt.</p>
+    <p>DraftIt disables automatic cloud backup in its app configuration (<code>allowBackup=false</code>) so local workspace files are not automatically uploaded. You can manually export or back up individual projects at any time.</p>
 
-    <h2>5. Data Retention and Deletion</h2>
-    <p>Because all data is stored locally, you have full control over it. You can delete individual projects in the app, clear app data via your device settings, or uninstall the app to permanently delete all associated data. We do not retain copies of your data.</p>
+    <h2>5. Your Choices, Data Retention, and Deletion</h2>
+    <p>You are in full control of both your local files and diagnostic telemetry:</p>
+    <ul>
+        <li><strong>Opting Out Anytime:</strong> You can tap <strong>Deny</strong> at first launch or turn off <strong>Send anonymous bug reports</strong> anytime in <strong>Settings &rarr; Privacy &amp; Diagnostics</strong>. Disabling this stops Crashlytics and Analytics collection immediately and clears any unsent local crash reports.</li>
+        <li><strong>Local Data Deletion:</strong> You can delete individual boards in the app, clear app storage in Android System Settings, or uninstall the app to permanently remove all local data.</li>
+        <li><strong>Diagnostic Retention:</strong> Anonymous crash logs and diagnostics sent after opt-in are retained temporarily in Google Firebase solely for debugging and stability analysis.</li>
+    </ul>
 
     <h2>6. Children's Privacy</h2>
-    <p>We do not knowingly collect personal information from children under 13. The app contains no advertising, social features, or account creation.</p>
+    <p>DraftIt is intended for users aged 18 and above and is not directed to children under 13. We do not knowingly collect personal information from children. The app contains no ads, no user accounts, and no Advertising ID tracking.</p>
 
     <h2>7. Contact Us</h2>
     <p>If you have questions about this policy, contact us at: <a href="mailto:draftit.support@gmail.com">draftit.support@gmail.com</a>.</p>
@@ -79,7 +86,7 @@
     <p>We grant you a limited, non-exclusive license to use the app for personal, non-commercial purposes. DraftIt's design, code, and interface remain the intellectual property of the Developer. You retain full ownership of all content you create or import within the app.</p>
 
     <h2>3. User Responsibilities and Data Backup</h2>
-    <p>DraftIt stores all data locally on your device. You are solely responsible for backing up your data (e.g., via Android Auto Backup or manual exports). We are not liable for any data loss resulting from device failure, app uninstallation, or other causes.</p>
+    <p>DraftIt stores all data locally on your device. You are solely responsible for backing up your data (e.g., via manual project exports). We are not liable for any data loss resulting from device failure, app uninstallation, or other causes.</p>
 
     <h2>4. Disclaimer of Warranties</h2>
     <p>The app is provided "as is" without warranties of any kind. We do not guarantee that the app will be error-free or that the AI features will produce accurate results for all inputs.</p>
